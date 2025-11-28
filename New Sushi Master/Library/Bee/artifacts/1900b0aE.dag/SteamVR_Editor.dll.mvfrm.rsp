@@ -1,3 +1,6 @@
+Library\Bee\artifacts\mvdfrm\Unity.XR.Management.Editor.ref.dll_7BA8CC5454F13E52.mvfrm
+Library\Bee\artifacts\mvdfrm\Unity.XR.Management.ref.dll_404BC0C35449934F.mvfrm
+Library\Bee\artifacts\mvdfrm\Unity.XR.OpenVR.ref.dll_B03AB47A8CDCCB82.mvfrm
 Library\Bee\artifacts\mvdfrm\UnityEditor.TestRunner.ref.dll_193EC4CE382CBFB3.mvfrm
 Library\Bee\artifacts\mvdfrm\UnityEditor.UI.ref.dll_4C98D3F7040CD4F5.mvfrm
 Library\Bee\artifacts\mvdfrm\UnityEngine.TestRunner.ref.dll_E55D0F7C63F01D9E.mvfrm
@@ -91,7 +94,6 @@ Library\Bee\artifacts\mvdfrm\Unity.Android.Gradle.dll_C398382D04A4690E.mvfrm
 Library\Bee\artifacts\mvdfrm\Unity.Android.GradleProject.dll_14DD22F1318CB187.mvfrm
 Library\Bee\artifacts\mvdfrm\Unity.Android.Types.dll_386DA525AB0CF50E.mvfrm
 Library\Bee\artifacts\mvdfrm\UnityEditor.Android.Extensions.dll_FAA5D9672EAF4A0E.mvfrm
-Library\Bee\artifacts\mvdfrm\UnityEditor.WebGL.Extensions.dll_1B42B2D9E26A93EA.mvfrm
 Library\Bee\artifacts\mvdfrm\UnityEditor.WindowsStandalone.Extensions.dll_C0932F6B26C21DDA.mvfrm
 Library\Bee\artifacts\mvdfrm\Unity.Plastic.Antlr3.Runtime.dll_4B6100B649C5E8F2.mvfrm
 Library\Bee\artifacts\mvdfrm\Unity.Plastic.Newtonsoft.Json.dll_9DC56F89854E6423.mvfrm

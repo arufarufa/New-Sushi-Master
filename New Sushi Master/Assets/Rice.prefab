@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &8547442455599630429
+--- !u!1 &2766707876493556941
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,14 +8,13 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1111271785711073497}
-  - component: {fileID: 2758756465035866071}
-  - component: {fileID: 2268508533486424443}
-  - component: {fileID: 1356250474007339972}
-  - component: {fileID: 1509995846531363732}
-  - component: {fileID: 8084400661810728848}
-  - component: {fileID: 4953675209060774300}
-  - component: {fileID: 2056094569156718291}
+  - component: {fileID: 8775043320403170685}
+  - component: {fileID: 7868640778467492966}
+  - component: {fileID: 6992202702848838254}
+  - component: {fileID: 3002235337951404549}
+  - component: {fileID: 670902410011650770}
+  - component: {fileID: 741038416953794053}
+  - component: {fileID: 7131815296984915597}
   m_Layer: 0
   m_Name: Rice
   m_TagString: Rice
@@ -23,13 +22,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1111271785711073497
+--- !u!4 &8775043320403170685
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8547442455599630429}
+  m_GameObject: {fileID: 2766707876493556941}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.2842685, y: 0.64, z: -1.39}
@@ -38,21 +37,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &2758756465035866071
+--- !u!33 &7868640778467492966
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8547442455599630429}
+  m_GameObject: {fileID: 2766707876493556941}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &2268508533486424443
+--- !u!23 &6992202702848838254
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8547442455599630429}
+  m_GameObject: {fileID: 2766707876493556941}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -88,13 +87,13 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &1356250474007339972
+--- !u!65 &3002235337951404549
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8547442455599630429}
+  m_GameObject: {fileID: 2766707876493556941}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -109,13 +108,13 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!54 &1509995846531363732
+--- !u!54 &670902410011650770
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8547442455599630429}
+  m_GameObject: {fileID: 2766707876493556941}
   serializedVersion: 4
   m_Mass: 0.1
   m_Drag: 0
@@ -136,13 +135,34 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &8084400661810728848
+--- !u!114 &741038416953794053
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8547442455599630429}
+  m_GameObject: {fileID: 2766707876493556941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afa56800ba683a84d84735b6375f5b2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maguroSushiPrefab: {fileID: 809390414915250292, guid: cefdfabb7f5628240a8f16c4b6e500f2, type: 3}
+  tamagoSushiPrefab: {fileID: 3099692987778060663, guid: 31dfd7ccf790a8649a1204d6dba54b5d, type: 3}
+  salmonSushiPrefab: {fileID: 8118696925400023960, guid: 2bf5285208329c140955a060028f406a, type: 3}
+  sushiSpawnOffset: {x: 0, y: 0, z: 0}
+  sushiRotation: {x: -90, y: 0, z: 0}
+  preferredHand: {fileID: 0}
+  sushiMakeSound: {fileID: 0}
+  sushiMakeEffect: {fileID: 9157105887711914197, guid: c4f829cb7dd4b864caf8832ec5b1ee55, type: 3}
+  allowWithoutHand: 0
+--- !u!114 &7131815296984915597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2766707876493556941}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b93b6a877adcbf94c89a9d6e0c0e844d, type: 3}
@@ -188,39 +208,3 @@ MonoBehaviour:
   highlightOnHover: 1
   hideHighlight: []
   hoverPriority: 0
---- !u!114 &4953675209060774300
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8547442455599630429}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 783750eec4c41da428b7651515146d14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  velocityAverageFrames: 5
-  angularVelocityAverageFrames: 11
-  estimateOnAwake: 0
---- !u!114 &2056094569156718291
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8547442455599630429}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: afa56800ba683a84d84735b6375f5b2a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maguroSushiPrefab: {fileID: 809390414915250292, guid: cefdfabb7f5628240a8f16c4b6e500f2, type: 3}
-  tamagoSushiPrefab: {fileID: 3099692987778060663, guid: 31dfd7ccf790a8649a1204d6dba54b5d, type: 3}
-  salmonSushiPrefab: {fileID: 8118696925400023960, guid: 2bf5285208329c140955a060028f406a, type: 3}
-  sushiSpawnOffset: {x: 0, y: 0, z: 0}
-  sushiRotation: {x: -90, y: 0, z: 0}
-  preferredHand: {fileID: 0}
-  sushiMakeSound: {fileID: 0}
-  sushiMakeEffect: {fileID: 9157105887711914197, guid: c4f829cb7dd4b864caf8832ec5b1ee55, type: 3}
-  allowWithoutHand: 0

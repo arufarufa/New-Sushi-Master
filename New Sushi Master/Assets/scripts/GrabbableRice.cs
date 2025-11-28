@@ -82,39 +82,64 @@ public class GrabbableRice : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
+        Debug.Log($"米が何かと衝突しました: {collision.gameObject.name}");
+        ProcessCollision(collision.gameObject, collision.contacts[0].point);
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        Debug.Log($"米が何かとTrigger衝突しました: {other.gameObject.name}");
+        ProcessCollision(other.gameObject, other.transform.position);
+    }
+
+    void ProcessCollision(GameObject otherObject, Vector3 contactPoint)
+    {
         // 既に寿司を作っていたら無視（重複防止）
         if (hasCreatedSushi)
         {
+            Debug.Log("既に寿司を作成済み");
             return;
         }
 
         // 手で持っているときのみ寿司を作る（デバッグモードではスキップ）
         if (!isHeldByHand && !allowWithoutHand)
         {
+            Debug.Log($"米は手で持たれていません。isHeldByHand={isHeldByHand}, allowWithoutHand={allowWithoutHand}");
             return;
         }
 
         // 衝突相手が魚（ネタ）かチェック
-        GameObject otherObject = collision.gameObject;
+        Debug.Log($"衝突相手をチェック: {otherObject.name}");
 
         // 魚のスクリプトがあるかチェック
         GrabbableFish fish = otherObject.GetComponent<GrabbableFish>();
 
         if (fish != null)
         {
+            Debug.Log($"GrabbableFishを発見: {fish.GetFishType()}, 魚が手で持たれているか: {fish.IsHeldByHand()}");
             // GrabbableFishがある場合
             // デバッグモードなら手で持ってなくてもOK
             if (allowWithoutHand || fish.IsHeldByHand())
             {
+                Debug.Log("寿司を作成します！");
                 hasCreatedSushi = true; // フラグを立てる
-                MakeSushi(fish, collision.contacts[0].point);
+                MakeSushi(fish, contactPoint);
+            }
+            else
+            {
+                Debug.Log("魚が手で持たれていないため、寿司を作成しません");
             }
         }
         else if (otherObject.CompareTag("Fish"))
         {
+            Debug.Log("Fishタグを持つオブジェクトと衝突");
             // タグだけでもチェック（後方互換性）
             hasCreatedSushi = true; // フラグを立てる
-            MakeSushiSimple(otherObject, collision.contacts[0].point);
+            MakeSushiSimple(otherObject, contactPoint);
+        }
+        else
+        {
+            Debug.Log("魚ではないオブジェクトと衝突しました");
         }
     }
 
@@ -153,6 +178,19 @@ public class GrabbableRice : MonoBehaviour
         if (sushiMakeSound != null)
         {
             AudioSource.PlayClipAtPoint(sushiMakeSound, spawnPosition);
+        }
+
+        // 手から米を離す（破棄する前に必須）
+        if (currentHand != null)
+        {
+            currentHand.DetachObject(gameObject, false);
+        }
+
+        // 魚も手から離す
+        Hand fishHand = fish.GetCurrentHand();
+        if (fishHand != null)
+        {
+            fishHand.DetachObject(fish.gameObject, false);
         }
 
         // 寿司に投げられるコンポーネントがあれば、右手にアタッチ
@@ -205,6 +243,12 @@ public class GrabbableRice : MonoBehaviour
 
             // エフェクトを3秒後に自動削除
             Destroy(effect, 3f);
+        }
+
+        // 手から米を離す（破棄する前に必須）
+        if (currentHand != null)
+        {
+            currentHand.DetachObject(gameObject, false);
         }
 
         Destroy(gameObject);
